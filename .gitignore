@@ -24,6 +24,8 @@ TASKS.md
 *.parquet
 *.drawio
 *.coverage
+*.pytest_cache
+*.ruff_cache
 
 poetry.lock
 
