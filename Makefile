@@ -10,7 +10,7 @@ GO_MAIN ?= ./cmd/server
 PY_DIR ?= ml_pipeline
 PYTHON ?= .venv/bin/python
 
-MIGRATIONS_DIR ?= api/migrations
+MIGRATIONS_DIR ?= db/migrations
 steps ?= 1
 
 SIGESGUARDA_DATABASE.SSL_MODE ?= disable
