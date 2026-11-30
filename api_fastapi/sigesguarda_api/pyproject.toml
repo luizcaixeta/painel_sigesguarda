@@ -9,10 +9,8 @@ readme = "README.md"
 requires-python = ">=3.13,<4.0"
 dependencies = [
     "fastapi[standard] (>=0.162.4,<0.163.0)",
-    "beautifulsoup4 (>=4.15.0,<5.0.0)",
-    "sqlalchemy (>=2.1.8,<3.0.0)",
     "pydantic-settings (>=2.16.3,<3.0.0)",
-    "alembic (>=1.20.1,<2.0.0)"
+    "psycopg[binary,pool] (>=3.3.9,<4.0.0)",
 ]
 
 
@@ -48,6 +46,6 @@ addopts = '-p no:warnings'
 lint = 'ruff check'
 pre_format = 'ruff check --fix'
 format = 'ruff format'
-run = 'fastapi dev api_fastapi/app.py'
+run = 'fastapi dev sigesguarda_api/main.py'
 pre_test = 'task lint'
-test = 'pytest -s -x --cov=api_fastapi -vv'
+test = 'pytest -s -x --cov=sigesguarda_api -vv'
