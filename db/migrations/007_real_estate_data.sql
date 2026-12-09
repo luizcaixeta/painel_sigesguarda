@@ -1,5 +1,3 @@
--- Write your migrate up statements here
-
 /*
 Queremos obter os dados imobiliários, para isso nós precisamos:
 
@@ -57,14 +55,3 @@ CREATE TABLE IF NOT EXISTS gold.real_estate_data (
 );
 
 COMMIT;
-
----- create above / drop below ----
-
-BEGIN;
-
-DROP TABLE IF EXISTS gold.real_estate_data;
-
-COMMIT;
-
--- Write your migrate down statements here. If this migration is irreversible
--- Then delete the separator line above.

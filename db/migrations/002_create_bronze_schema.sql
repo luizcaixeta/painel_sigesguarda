@@ -1,4 +1,3 @@
--- Write your migrate up statements here
 BEGIN;
 
 CREATE SCHEMA IF NOT EXISTS bronze;
@@ -25,16 +24,3 @@ CREATE TABLE bronze.raw_records (
 );
 
 COMMIT;
-
----- create above / drop below ----
-
-BEGIN;
-
-DROP TABLE IF EXISTS bronze.raw_records;
-DROP TABLE IF EXISTS bronze.raw_files;
-DROP SCHEMA IF EXISTS bronze;
-
-COMMIT;
-
--- Write your migrate down statements here. If this migration is irreversible
--- Then delete the separator line above.

@@ -1,4 +1,3 @@
--- Write your migrate up statements here
 BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
@@ -117,20 +116,3 @@ CREATE INDEX idx_gold_ml_features_bairro_data ON gold.ocorrencias_mensais_ml_fea
 CREATE INDEX idx_gold_ml_features_categoria_data ON gold.ocorrencias_mensais_ml_features (categoria, data);
 
 COMMIT;
-
----- create above / drop below ----
-
-BEGIN;
-
-DROP TABLE IF EXISTS gold.indicadores_socioeconomicos_anuais;
-DROP TABLE IF EXISTS gold.ocorrencias_mensais_ml_features;
-DROP TABLE IF EXISTS gold.dim_categorias;
-DROP TABLE IF EXISTS gold.dim_indicadores;
-DROP TABLE IF EXISTS gold.dim_bairros;
-DROP TABLE IF EXISTS gold.load_batches;
-DROP SCHEMA IF EXISTS gold;
-
-COMMIT;
-
--- Write your migrate down statements here. If this migration is irreversible
--- Then delete the separator line above.

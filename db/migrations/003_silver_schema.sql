@@ -1,4 +1,3 @@
--- Write your migrate up statements here
 BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
@@ -192,19 +191,3 @@ CREATE TABLE silver.ibge_bairros_2022 (
 CREATE INDEX idx_silver_ibge_bairros_2022_bairro ON silver.ibge_bairros_2022 (atendimento_bairro_nome);
 
 COMMIT;
-
----- create above / drop below ----
-
-BEGIN;
-
-DROP TABLE IF EXISTS silver.ibge_bairros_2022;
-DROP TABLE IF EXISTS silver.ibge_bairros_2010;
-DROP TABLE IF EXISTS silver.sigesguarda_ocorrencias;
-DROP TABLE IF EXISTS silver.load_batches;
-
-DROP SCHEMA IF EXISTS silver;
-
-COMMIT;
-
--- Write your migrate down statements here. If this migration is irreversible
--- Then delete the separator line above.

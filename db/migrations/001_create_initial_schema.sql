@@ -1,4 +1,3 @@
--- Write your migrate up statements here
 BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
@@ -113,20 +112,3 @@ CREATE TABLE model_features_contagem_mensal (
 CREATE INDEX idx_model_features_periodo ON model_features_contagem_mensal (periodo_mes);
 
 COMMIT;
-
----- create above / drop below ----
-
-BEGIN;
-
-DROP TABLE IF EXISTS model_features_contagem_mensal;
-DROP TABLE IF EXISTS bairro_iqv_anual;
-DROP TABLE IF EXISTS bairro_indicadores_anuais;
-DROP TABLE IF EXISTS ibge_bairro_censo;
-DROP TABLE IF EXISTS sigesguarda_ocorrencias;
-DROP TABLE IF EXISTS categorias_ocorrencia;
-DROP TABLE IF EXISTS bairros;
-
-COMMIT;
-
--- Write your migrate down statements here. If this migration is irreversible
--- Then delete the separator line above.

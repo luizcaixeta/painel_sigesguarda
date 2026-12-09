@@ -1,5 +1,3 @@
--- Write your migrate up statements here
-
 BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
@@ -33,14 +31,3 @@ CREATE INDEX idx_real_estate_crawl_urls_source_status
     ON bronze.real_estate_crawl_urls (source_slug, status);
 
 COMMIT;
-
----- create above / drop below ----
-
-BEGIN;
-
-DROP TABLE IF EXISTS bronze.real_estate_crawl_urls;
-
-COMMIT;
-
--- Write your migrate down statements here. If this migration is irreversible
--- Then delete the separator line above.

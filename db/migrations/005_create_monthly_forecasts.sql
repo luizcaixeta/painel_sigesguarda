@@ -1,4 +1,3 @@
--- Write your migrate up statements here
 BEGIN;
 
 CREATE SCHEMA IF NOT EXISTS monthly_forecasts;
@@ -34,16 +33,3 @@ CREATE TABLE monthly_forecasts.monthly_forecasts (
 );
 
 COMMIT;
-
----- create above / drop below ----
-
-BEGIN;
-
-DROP TABLE IF EXISTS monthly_forecasts.monthly_forecasts;
-DROP TABLE IF EXISTS monthly_forecasts.forecast_runs;
-DROP SCHEMA IF EXISTS monthly_forecasts;
-
-COMMIT;
-
--- Write your migrate down statements here. If this migration is irreversible
--- Then delete the separator line above.
