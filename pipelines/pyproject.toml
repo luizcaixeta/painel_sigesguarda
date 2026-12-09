@@ -1,0 +1,70 @@
+[project]
+name = "sigesguarda_pipelines"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "luizcaixeta",email = "luizfernandosusu@gmail.com"}
+]
+requires-python = ">=3.13,<4.0"
+dependencies = [
+    "numpy (>=2.5.5,<3.0.0)",
+    "pandas (>=2.3.3,<3.0.0)",
+    "pyarrow (>=24.0.0,<25.0.0)",
+    "psycopg[binary] (>=3.3.10,<4.0.0)",
+    "sqlalchemy (>=2.0.59,<2.1.0)",
+    "requests (>=2.34.2,<3.0.0)",
+    "python-dotenv (>=1.2.4,<2.0.0)",
+    "scipy (>=1.18.1,<2.0.0)",
+    # mesma versão usada para treinar o modelo salvo no MLflow
+    "scikit-learn (==1.9.0)",
+    "xgboost (>=3.4.1,<4.0.0)",
+    "mlflow (==3.13.0)",
+]
+
+[tool.poetry]
+packages = [
+    { include = "common", from = "src" },
+    { include = "gold", from = "src" },
+    { include = "ibge", from = "src" },
+    { include = "real_estate", from = "src" },
+    { include = "sigesguarda", from = "src" },
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "ruff (>=0.17.5,<0.18.0)",
+    "pytest (>=9.2.0,<10.0.0)",
+    "pytest-cov (>=7.1.0,<8.0.0)",
+    "taskipy (>=1.14.1,<2.0.0)"
+]
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+preview = true
+select = ['I', 'F', 'E', 'W', 'PL', 'PT']
+
+[tool.ruff.lint.per-file-ignores]
+# dicionario de correcoes: quebrar as strings prejudica a leitura
+"src/sigesguarda/silver/natureza_descricao.py" = ['E501']
+
+[tool.ruff.format]
+preview = true
+quote-style = 'single'
+
+[tool.pytest.ini_options]
+pythonpath = "src"
+addopts = '-p no:warnings'
+
+[tool.taskipy.tasks]
+lint = 'ruff check'
+pre_format = 'ruff check --fix'
+format = 'ruff format'
+pre_test = 'task lint'
+test = 'pytest -s -x --cov=src -vv'
