@@ -1,0 +1,53 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: app_user
+      POSTGRES_PASSWORD: app_db
+      POSTGRES_DB: app_paswrod
+    volumes:
+      - pgdata:/var/lib/postgresql
+    ports:
+      - "5432:5432"
+  api_fastapi:
+    image: api_fastapi 
+    build: requirements.txt
+    ports: 
+      - "8000:8000"
+    depends_on:
+      - api_fastapi_database
+    environment:
+    DATABASE_URL: postgresql+pyscopg://app_user:app_password@api_fastapi_database:5432/app_db
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.13.0
+    container_name: sigesguarda-mlflow 
+    restart: unless-stopped 
+    init: true 
+
+    ports:
+      - "127.0.0.1:5000:5000"
+
+    command:
+      - mlflow 
+      - server 
+      - --host
+      - 0.0.0.0 
+      - --port 
+      - "5000"
+      - --workers
+      - "1"
+      - --backend-store-uri
+      - sqlite:////mlflow/database/mlflow.db 
+      - --artifacts-destination 
+      - /mlflow/artifacts 
+      - --allowed-hosts 
+      - "localhost:*,127.0.0.1:*,mlflow:*"
+    
+    volumes:
+      - mlflow_database:/mlflow/database
+      - mlflow_artifacts:/mlflow/artifacts
+
+volumes:
+  pgdata:
+  mlflow_database:
+  mlflow_artifacts:
