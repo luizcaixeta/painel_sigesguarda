@@ -28,6 +28,7 @@ TASKS.md
 *.ruff_cache
 
 poetry.lock
+!api_fastapi/requirements.txt
 
 TASKS_FASTAPI.md
 api/docs/ROTAS.md
