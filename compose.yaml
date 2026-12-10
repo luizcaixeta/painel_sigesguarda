@@ -23,9 +23,9 @@ services:
         condition: service_healthy
 
   api:
-    build: ./api_fastapi
+    build: ./api
     env_file:
-      - path: api_fastapi/.env
+      - path: api/.env
         required: false
     environment:
       SIGESGUARDA_DATABASE.HOST: db
