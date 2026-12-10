@@ -1,48 +1,88 @@
+x-db-dsn: &db-dsn postgres://app_user:app_password@db:5432/database?sslmode=disable
+
 services:
   db:
     image: postgres:18
     environment:
       POSTGRES_USER: app_user
-      POSTGRES_PASSWORD: app_db
-      POSTGRES_DB: app_paswrod
+      POSTGRES_PASSWORD: app_password
+      POSTGRES_DB: database
     volumes:
       - pgdata:/var/lib/postgresql
     ports:
-      - "5432:5432"
-  api_fastapi:
-    image: api_fastapi 
-    build: requirements.txt
-    ports: 
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app_user -d database"]
+      interval: 5s
+
+  migrate:
+    build: ./db
+    command: ["--conn-string", *db-dsn]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build: ./api_fastapi
+    env_file:
+      - path: api_fastapi/.env
+        required: false
+    environment:
+      SIGESGUARDA_DATABASE.HOST: db
+      SIGESGUARDA_DATABASE.PORT: "5432"
+      SIGESGUARDA_DATABASE.USER: app_user
+      SIGESGUARDA_DATABASE.PASSWORD: app_password
+      SIGESGUARDA_DATABASE.NAME: database
+      SIGESGUARDA_DATABASE.SSL_MODE: disable
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    ports:
       - "8000:8000"
     depends_on:
-      - api_fastapi_database
+      migrate:
+        condition: service_completed_successfully
+
+  pipelines:
+    build: ./pipelines
+    profiles: [pipelines]
+    env_file:
+      - path: .env
+        required: false
     environment:
-    DATABASE_URL: postgresql+pyscopg://app_user:app_password@api_fastapi_database:5432/app_db
+      SIGESGUARDA_DB_DSN: *db-dsn
+      SIGESGUARDA_DATABASE.HOST: db
+      SIGESGUARDA_DATABASE.PORT: "5432"
+      SIGESGUARDA_DATABASE.USER: app_user
+      SIGESGUARDA_DATABASE.PASSWORD: app_password
+      SIGESGUARDA_DATABASE.NAME: database
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    volumes:
+      - ./data:/data
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
   mlflow:
     image: ghcr.io/mlflow/mlflow:v3.13.0
-    container_name: sigesguarda-mlflow 
-    restart: unless-stopped 
-    init: true 
-
+    container_name: sigesguarda-mlflow
+    restart: unless-stopped
+    init: true
     ports:
       - "127.0.0.1:5000:5000"
-
     command:
-      - mlflow 
-      - server 
+      - mlflow
+      - server
       - --host
-      - 0.0.0.0 
-      - --port 
+      - 0.0.0.0
+      - --port
       - "5000"
       - --workers
       - "1"
       - --backend-store-uri
-      - sqlite:////mlflow/database/mlflow.db 
-      - --artifacts-destination 
-      - /mlflow/artifacts 
-      - --allowed-hosts 
+      - sqlite:////mlflow/database/mlflow.db
+      - --artifacts-destination
+      - /mlflow/artifacts
+      - --allowed-hosts
       - "localhost:*,127.0.0.1:*,mlflow:*"
-    
     volumes:
       - mlflow_database:/mlflow/database
       - mlflow_artifacts:/mlflow/artifacts
