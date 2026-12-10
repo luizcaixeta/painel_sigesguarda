@@ -1,5 +1,3 @@
-BEGIN;
-
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 CREATE TABLE bairros (
@@ -111,4 +109,7 @@ CREATE TABLE model_features_contagem_mensal (
 
 CREATE INDEX idx_model_features_periodo ON model_features_contagem_mensal (periodo_mes);
 
-COMMIT;
+---- create above / drop below ----
+
+DROP TABLE model_features_contagem_mensal, bairro_iqv_anual, bairro_indicadores_anuais,
+    ibge_bairro_censo, sigesguarda_ocorrencias, categorias_ocorrencia, bairros;

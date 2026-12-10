@@ -1,5 +1,3 @@
-BEGIN;
-
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 CREATE TABLE IF NOT EXISTS bronze.real_estate_crawl_urls (
@@ -30,4 +28,6 @@ CREATE TABLE IF NOT EXISTS bronze.real_estate_crawl_urls (
 CREATE INDEX idx_real_estate_crawl_urls_source_status
     ON bronze.real_estate_crawl_urls (source_slug, status);
 
-COMMIT;
+---- create above / drop below ----
+
+DROP TABLE bronze.real_estate_crawl_urls;

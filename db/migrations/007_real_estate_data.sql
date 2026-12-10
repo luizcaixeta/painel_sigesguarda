@@ -16,7 +16,6 @@ Queremos obter os dados imobiliários, para isso nós precisamos:
 O objetivo de obter o id do imóvel e o nome da imobiliária é evitar repetição de dados
 */
 
-BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
@@ -54,4 +53,6 @@ CREATE TABLE IF NOT EXISTS gold.real_estate_data (
     UNIQUE (nome_imobiliaria, id_imovel, tipo_contrato, data_scrape)
 );
 
-COMMIT;
+---- create above / drop below ----
+
+DROP TABLE gold.real_estate_data;

@@ -1,5 +1,3 @@
-BEGIN;
-
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 CREATE SCHEMA IF NOT EXISTS gold;
@@ -115,4 +113,8 @@ CREATE INDEX idx_gold_ml_features_batch ON gold.ocorrencias_mensais_ml_features 
 CREATE INDEX idx_gold_ml_features_bairro_data ON gold.ocorrencias_mensais_ml_features (bairro, data);
 CREATE INDEX idx_gold_ml_features_categoria_data ON gold.ocorrencias_mensais_ml_features (categoria, data);
 
-COMMIT;
+---- create above / drop below ----
+
+DROP TABLE gold.indicadores_socioeconomicos_anuais, gold.ocorrencias_mensais_ml_features,
+    gold.dim_bairros, gold.dim_indicadores, gold.dim_categorias, gold.load_batches;
+DROP SCHEMA gold;

@@ -1,5 +1,3 @@
-BEGIN;
-
 CREATE SCHEMA IF NOT EXISTS bronze;
 
 CREATE TABLE bronze.raw_files (
@@ -23,4 +21,7 @@ CREATE TABLE bronze.raw_records (
     UNIQUE (raw_file_id, row_number)
 );
 
-COMMIT;
+---- create above / drop below ----
+
+DROP TABLE bronze.raw_records, bronze.raw_files;
+DROP SCHEMA bronze;

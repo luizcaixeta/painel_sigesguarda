@@ -1,5 +1,3 @@
-BEGIN;
-
 CREATE SCHEMA IF NOT EXISTS monthly_forecasts;
 
 CREATE TABLE monthly_forecasts.forecast_runs (
@@ -32,4 +30,7 @@ CREATE TABLE monthly_forecasts.monthly_forecasts (
     PRIMARY KEY (forecast_run_id, bairro, categoria)
 );
 
-COMMIT;
+---- create above / drop below ----
+
+DROP TABLE monthly_forecasts.monthly_forecasts, monthly_forecasts.forecast_runs;
+DROP SCHEMA monthly_forecasts;

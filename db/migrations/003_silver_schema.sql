@@ -1,5 +1,3 @@
-BEGIN;
-
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 CREATE SCHEMA IF NOT EXISTS silver;
@@ -190,4 +188,8 @@ CREATE TABLE silver.ibge_bairros_2022 (
 
 CREATE INDEX idx_silver_ibge_bairros_2022_bairro ON silver.ibge_bairros_2022 (atendimento_bairro_nome);
 
-COMMIT;
+---- create above / drop below ----
+
+DROP TABLE silver.ibge_bairros_2022, silver.ibge_bairros_2010,
+    silver.sigesguarda_ocorrencias, silver.load_batches;
+DROP SCHEMA silver;
