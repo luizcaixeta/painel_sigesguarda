@@ -29,8 +29,10 @@ TASKS.md
 
 poetry.lock
 !api_fastapi/requirements.txt
+!pipelines/requirements.txt
 
 TASKS_FASTAPI.md
+ARQUITETURA.md
 api/docs/ROTAS.md
 
 .vscode
