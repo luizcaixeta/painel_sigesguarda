@@ -1,3 +1,4 @@
+import re
 import shutil
 import zipfile
 
@@ -10,7 +11,7 @@ RAW_DIR = BRONZE_DIR / 'ibge2022'
 LINKS = {
     'agregados_bairros_basico': 'https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Bairro_csv/Agregados_por_bairros_basico_BR_20260520.zip',
     'agregados_bairros_alfabetizacao': 'https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Bairro_csv/Agregados_por_bairros_alfabetizacao_BR.zip',
-    'agregados_bairros_domicilio1': 'https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Bairro_csv/Agregados_por_bairros_caracteristicas_domicilio1_BR.zip',
+    'agregados_bairros_domicilio1': 'https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Bairro_csv/Agregados_por_bairros_caracteristicas_domicilio1_BR_20261021.zip',
     'agregados_bairros_domicilio2': 'https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Bairro_csv/Agregados_por_bairros_caracteristicas_domicilio2_BR_20250417.zip',
     'agregados_bairros_renda_responsavel': 'https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios_Rendimento_do_Responsavel/Agregados_por_bairros_renda_responsavel_BR_20260508_csv.zip',
 }
@@ -58,15 +59,24 @@ def unzip_ibge_2022_data() -> None:
         zip_path.unlink()
 
 
+def normalize_csv_name(name: str) -> str:
+    """Remove a data que o IBGE põe no nome ao republicar.
+
+    Agregados_..._BR_20261021.csv -> Agregados_..._BR.csv
+    """
+    return re.sub(r'_\d{8}(?=\.csv$)', '', name)
+
+
 def move_data_ibge_2022_files() -> None:
     for file_path in RAW_DIR.rglob('*.csv'):
         if file_path.parent == RAW_DIR:
             continue
 
-        if file_path.name not in REQUIRED_IBGE_2022_FILES:
+        name = normalize_csv_name(file_path.name)
+        if name not in REQUIRED_IBGE_2022_FILES:
             continue
 
-        destination = RAW_DIR / file_path.name
+        destination = RAW_DIR / name
         file_path.rename(destination)
 
 
